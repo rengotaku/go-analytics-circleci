@@ -20,7 +20,7 @@ import (
 type APIType int64
 
 const (
-	projectSlug string = "gh/jccapital/fundoor"
+	projectSlug string = "gh/your-org/your-repo"
 
 	ListPipelines APIType = iota
 	ListWorkflowsByPipelineId
