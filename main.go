@@ -88,6 +88,11 @@ func flags() {
 	a := flag.String("api", "ListPipelines", "Choose one of ListPipelines, ListWorkflowsByPipelineId, ListWorkflowJobs, DetailJobs, RetrieveBranch or SequenceColumns")
 	flag.Parse()
 
+	// The API calls fail with the placeholder, and DetailJobs deletes local records on failure.
+	if projectSlug == "gh/your-org/your-repo" {
+		log.Fatal("set projectSlug in main.go to your own project before running")
+	}
+
 	requestApiType = compAPITypeToString(a)
 }
 
