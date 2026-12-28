@@ -20,7 +20,7 @@ import (
 type APIType int64
 
 const (
-	projectSlug string = "gh/jccapital/fundoor"
+	projectSlug string = "gh/your-org/your-repo"
 
 	ListPipelines APIType = iota
 	ListWorkflowsByPipelineId
@@ -87,6 +87,11 @@ func init() {
 func flags() {
 	a := flag.String("api", "ListPipelines", "Choose one of ListPipelines, ListWorkflowsByPipelineId, ListWorkflowJobs, DetailJobs, RetrieveBranch or SequenceColumns")
 	flag.Parse()
+
+	// The API calls fail with the placeholder, and DetailJobs deletes local records on failure.
+	if projectSlug == "gh/your-org/your-repo" {
+		log.Fatal("set projectSlug in main.go to your own project before running")
+	}
 
 	requestApiType = compAPITypeToString(a)
 }
